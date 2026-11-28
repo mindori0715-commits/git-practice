@@ -1,0 +1,23 @@
+name: Java CI - Level 1
+on:
+  push:
+    branches: [main]
+    paths: ['java-labs/gradle/**', '.github/workflows/java-gradle-ci.yml']
+  pull_request:
+    paths: ['java-labs/gradle/**', '.github/workflows/java-gradle-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build and verify
+        working-directory: java-labs/gradle
+        run: ./gradlew compileJava
