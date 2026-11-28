@@ -1,6 +1,7 @@
 plugins {
     id 'application'
     id 'checkstyle'
+    id 'jacoco'
 }
 group = 'example'
 version = '1.0.0'
@@ -19,3 +20,21 @@ test {
     testLogging { events 'passed', 'skipped', 'failed' }
 }
 checkstyle { toolVersion = '14.3.0'; ignoreFailures = false }
+jacoco { toolVersion = '0.8.14' }
+jacocoTestReport {
+    dependsOn test
+    reports { xml.required = true; html.required = true; csv.required = false }
+}
+test { finalizedBy jacocoTestReport }
+jacocoTestCoverageVerification {
+    dependsOn test
+    violationRules {
+        rule {
+            element = 'CLASS'
+            includes = ['example.Calculator']
+            limit { counter = 'LINE'; value = 'COVEREDRATIO'; minimum = 0.80 }
+            limit { counter = 'BRANCH'; value = 'COVEREDRATIO'; minimum = 0.80 }
+        }
+    }
+}
+check { dependsOn jacocoTestCoverageVerification }

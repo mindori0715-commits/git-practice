@@ -1,4 +1,4 @@
-name: Java CI - Level 3
+name: Java CI - Level 4
 on:
   push:
     branches: [main]
@@ -20,4 +20,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build and verify
         working-directory: java-labs/gradle
-        run: ./gradlew build
+        run: ./gradlew clean build
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-reports
+          path: |
+            java-labs/gradle/build/reports/
+            java-labs/gradle/build/test-results/
+          retention-days: 7
