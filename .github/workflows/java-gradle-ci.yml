@@ -1,4 +1,4 @@
-name: Java CI - Level 4
+name: Java CI - Level 5
 on:
   push:
     branches: [main]
