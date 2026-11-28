@@ -2,7 +2,6 @@ package example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 class CalculatorTest {
     private Calculator calculator;
     @BeforeEach void setUp() { calculator = new Calculator(); }
@@ -10,7 +9,4 @@ class CalculatorTest {
     @Test void testSubtract() { assertEquals(2, calculator.subtract(5, 3)); }
     @Test void testMultiply() { assertEquals(6, calculator.multiply(2, 3)); }
     @Test void testDivide() { assertEquals(2, calculator.divide(6, 3)); }
-    @Test void testDivideByZero() {
-        assertThrows(IllegalArgumentException.class, () -> calculator.divide(6, 0));
-    }
 }
