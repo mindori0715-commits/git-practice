@@ -14,6 +14,14 @@ def summary_from_csv(path: str | Path) -> dict[str, int]:
         amounts = [int(row["price"]) * int(row["quantity"]) for row in rows]
     count = len(amounts)
     revenue = sum(amounts)
+    if count == 0:
+        return {
+            "count": 0,
+            "revenue": 0,
+            "average": 0,
+            "max": 0,
+            "min": 0,
+        }
     return {
         "count": count,
         "revenue": revenue,
