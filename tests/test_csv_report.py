@@ -52,3 +52,15 @@ def test_summary_invalid_number(tmp_path):
     path.write_text("price,quantity\ninvalid,2\n", encoding="utf-8")
     with pytest.raises(ValueError):
         summary_from_csv(path)
+
+
+def test_summary_empty(tmp_path):
+    path = tmp_path / "empty_summary.csv"
+    path.write_text("price,quantity\n", encoding="utf-8")
+    assert summary_from_csv(path) == {
+        "count": 0,
+        "revenue": 0,
+        "average": 0,
+        "max": 0,
+        "min": 0,
+    }
